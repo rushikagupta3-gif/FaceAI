@@ -127,7 +127,7 @@ window's spectral peak, otherwise a clean pulse is partly counted as noise.
 | Signal strength | SNR of the pulse | ≥ 1 dB |
 | Length | seconds of video | ≥ 10 s |
 | Face in picture | share of the skin-region area inside the frame | ≥ 90% |
-| Methods agree | difference between the CHROM and POS estimates | ≤ 10 BPM |
+| Methods agree | range of the estimates from the method being judged, CHROM and POS | ≤ 10 BPM |
 | Skin not over-exposed | share of skin pixels with a colour channel at 254 or 255 | ≤ 5% |
 
 CHROM and POS remove noise in different ways, so when the pulse is clearly in the signal
@@ -142,6 +142,13 @@ limit. When CHROM and POS disagree, at least one has locked onto noise; the
 reading is rejected rather than reporting a number nobody can trust. In an early webcam
 test with the face partly out of the picture, CHROM gave 150 BPM and POS 60 BPM, and the
 reading was still accepted; both the agreement and the face-in-picture checks now reject it.
+
+The agreement check was fixed after the first UBFC evaluation. It used to compare only
+CHROM with POS, so a wrong Green reading passed whenever those two agreed: on 12 UBFC
+videos it accepted Green at 55 BPM against a reference of 105 (subject 9) and 66 (subject
+12). It now includes the method being judged. The test
+`test_green_reading_must_agree_with_chrom_and_pos` reproduces the failure (a lamp
+flickering at 55 BPM fools Green but not CHROM and POS) and fails on the old code.
 
 The exposure check came from a real phone recording. iPhones record HDR video (10-bit,
 HLG, BT.2020) by default. Read as ordinary video, its skin colours are too bright: in that
@@ -161,7 +168,7 @@ place, `QualityThresholds` in `pipeline/quality.py`.
 
 ## Testing
 
-`pytest` runs 105 tests (about 10 s), with no datasets or real faces needed:
+`pytest` runs 108 tests (about 10 s), with no datasets or real faces needed:
 
 - **Methods and pulse rate:** synthetic skin-colour signals with a known pulse
   (55, 72 and 110 BPM) must be recovered within 1.5 BPM by every method. With a lamp

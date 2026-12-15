@@ -277,9 +277,12 @@ def analyse(
         return pulse, bpm_mod.estimate(pulse, signals.fps), shares
 
     wave, spectrum, shares = run(method)
-    # Agreement between the two colour methods, which cancel noise in different ways.
-    others = {m: (spectrum if m == method else run(m)[1]) for m in AGREEMENT_METHODS}
-    spread = abs(others["chrom"].bpm - others["pos"].bpm)
+    # Agreement between CHROM and POS, which cancel noise in different ways, and the
+    # method being judged: a Green reading must also land where CHROM and POS do.
+    compared = {method: spectrum}
+    compared.update({m: run(m)[1] for m in AGREEMENT_METHODS if m != method})
+    rates = [s.bpm for s in compared.values()]
+    spread = max(rates) - min(rates)
     report = assess(stats, spectrum.snr_db, thresholds, method_spread_bpm=spread)
     accepted = report.accepted or not quality_check
     reason = "" if accepted else report.reason

@@ -8,7 +8,7 @@ Eight checks, each with a plain-language reason when it fails:
 4. **Signal strength**: the pulse must stand out from the noise (SNR).
 5. **Length**: there must be enough recording to measure a rhythm.
 6. **Face in frame**: the forehead and cheeks must be inside the picture.
-7. **Methods agree**: CHROM and POS, which work differently, must find the same rate.
+7. **Methods agree**: the reading, CHROM and POS (which work differently) must find the same rate.
 8. **Exposure**: few skin pixels may be at full brightness. A colour channel stuck at
    255 cannot change with the heartbeat (iPhone HDR video does this to red).
 
@@ -33,7 +33,7 @@ class QualityThresholds:
     min_snr_db: float = 1.0  # signal-to-noise ratio of the pulse
     min_duration_s: float = 10.0
     min_face_in_frame: float = 0.90  # share of the skin regions inside the picture
-    max_method_spread_bpm: float = 10.0  # CHROM and POS must agree this closely
+    max_method_spread_bpm: float = 10.0  # the reading, CHROM and POS must agree this closely
     max_clipped: float = 0.05  # share of skin pixels with a colour channel at full brightness
 
 
@@ -78,8 +78,9 @@ def assess(
 ) -> QualityReport:
     """Run all checks and combine them into one score and one decision.
 
-    ``method_spread_bpm`` is how far apart the CHROM and POS estimates are. Two
-    independent methods that disagree mean the pulse is not clearly in the signal.
+    ``method_spread_bpm`` is the range of the estimates from the method being judged,
+    CHROM and POS. Independent methods that disagree mean the pulse is not clearly in
+    the signal.
     If it is None (no estimate was possible), the agreement check is skipped.
     """
     t = thresholds or QualityThresholds()

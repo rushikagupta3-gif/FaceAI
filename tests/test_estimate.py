@@ -155,3 +155,14 @@ def test_patch_weights_are_reported(pulse_folder):
     assert len(result.patch_weights) == 24
     assert sum(result.patch_weights.values()) == pytest.approx(1.0)
 
+
+
+def test_green_reading_must_agree_with_chrom_and_pos():
+    # A lamp flickering at 55 BPM fools Green (one channel) but not CHROM and POS, which
+    # cancel changes shared by all channels. The Green reading must then be rejected.
+    colours = synthetic_rgb(105.0, seconds=30, flicker_hz=55 / 60, flicker_amplitude=0.02, seed=5)
+    signals = _signals_with_regions({"forehead": colours})
+    green, chrom = analyse(signals, "green"), analyse(signals, "chrom")
+    assert green.bpm == pytest.approx(55.0, abs=2) and chrom.bpm == pytest.approx(105.0, abs=1.5)
+    assert not green.accepted and "disagree" in green.reason
+    assert chrom.accepted
