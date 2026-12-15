@@ -36,13 +36,23 @@ All UBFC-rPPG videos get `condition = ubfc_default` (still, seated).
 | `condition` | str | `steady` | Recording condition (table above) |
 | `video_path` | str | `data/raw/UBFC-rPPG/subject1/vid.avi` | Video file (UBFC) or **folder of PNG frames** (PURE). `estimate_bpm()` must accept both. |
 | `fps` | float | `30.0` | Frame rate (read from the video for UBFC; 30 for PURE) |
-| `ref_bpm` | float | `97.41` | Average reference pulse rate over the whole recording |
+| `ref_bpm` | float | `97.41` | Reference pulse rate over the whole recording |
 
-**How `ref_bpm` is computed.** The loader reads the oximeter's heart-rate series
-(UBFC: row 2 of `ground_truth.txt`, or column 2 of `gtdump.xmp`; PURE: every
-`/FullPackage → Value → pulseRate`), drops readings outside 30–240 BPM (sensor
-glitches), and takes the mean. Recordings with no usable reading are skipped and
-reported on the console.
+**How `ref_bpm` is computed.**
+
+- **UBFC-rPPG:** from the contact PPG waveform (row 1 of `ground_truth.txt`, with the
+  timestamps in row 3; or columns 4 and 1 of `gtdump.xmp`): its strongest rhythm between
+  42 and 240 BPM, found with the same band-pass filter and spectrum as the video estimate
+  (`pipeline.bpm`). This is the usual way to score rPPG on UBFC. The oximeter's own
+  heart-rate row is not averaged, because it is a running value: in UBFC the pulse
+  changes during the maths game, and the clip sometimes slips and reports near 0 BPM.
+  On three test subjects the plain average differed from the waveform's rhythm by up to
+  8 BPM (subject 10: average 109.8, waveform 118.0). If the waveform is unusable, the
+  mean of the heart-rate readings between 30 and 240 BPM is used instead.
+- **PURE:** the mean of every `/FullPackage → Value → pulseRate` reading between 30 and
+  240 BPM (sensor glitches dropped).
+
+Recordings with no usable reference are skipped and reported on the console.
 
 ## `results/results.csv` (one row per video × method × run)
 

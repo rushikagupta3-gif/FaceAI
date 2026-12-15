@@ -8,7 +8,7 @@ Both loaders return a list of records in ONE standard format:
         "condition": str,    # recording condition (see CONDITIONS below)
         "video_path": str,   # a video file (UBFC) or a folder of PNG frames (PURE)
         "fps":       float,  # frame rate of the recording
-        "ref_bpm":   float,  # average reference pulse rate over the recording
+        "ref_bpm":   float,  # reference pulse rate over the recording (see _ubfc_ref_bpm)
     }
 
 See docs/data_dictionary.md for a full description of every field.
@@ -93,29 +93,56 @@ def _subject_sort_key(name: str):
 # UBFC-rPPG
 # --------------------------------------------------------------------------- #
 
+def _ppg_bpm(ppg, times_s) -> float:
+    """Pulse rate of the contact PPG waveform: its strongest rhythm over the recording.
+
+    Uses the same band-pass filter and spectrum as the video estimate
+    (``pipeline.bpm``), which is the usual way to score rPPG on UBFC (for example the
+    rPPG-Toolbox). The oximeter's own heart-rate column is a running value that
+    drifts during the recording and drops to near 0 when the finger clip slips, so
+    its average can differ from the dominant rhythm by several BPM.
+    """
+    from pipeline import bpm as bpm_mod  # imported lazily: loaders work without the pipeline
+
+    ppg = np.asarray(ppg, dtype=float)
+    times_s = np.asarray(times_s, dtype=float)
+    if ppg.size < 100 or times_s.size != ppg.size or times_s[-1] <= times_s[0]:
+        return float("nan")
+    fs = (times_s.size - 1) / (times_s[-1] - times_s[0])
+    return float(bpm_mod.estimate(bpm_mod.clean(ppg, fs), fs).bpm)
+
+
 def _ubfc_ref_bpm(subject_dir: str) -> float:
-    """Reference BPM for one UBFC subject.
+    """Reference BPM for one UBFC subject, from the contact PPG waveform.
 
     DATASET_2 ``ground_truth.txt``: three whitespace-separated rows -
         row 0: PPG waveform, row 1: heart rate (BPM), row 2: timestamps (s).
     DATASET_1 ``gtdump.xmp``: comma-separated rows -
         column 0: time (ms), column 1: heart rate (BPM), column 3: PPG.
+    Falls back to the mean of the heart-rate readings if the waveform is unusable.
     """
     gt2 = os.path.join(subject_dir, "ground_truth.txt")
     if os.path.exists(gt2):
         rows = [r for r in open(gt2).read().strip().splitlines() if r.strip()]
+        if len(rows) >= 3:
+            ref = _ppg_bpm(rows[0].split(), rows[2].split())
+            if np.isfinite(ref):
+                return ref
         if len(rows) >= 2:
-            hr = [float(v) for v in rows[1].split()]
-            return _clean_mean(hr)
+            return _clean_mean(float(v) for v in rows[1].split())
     gt1 = os.path.join(subject_dir, "gtdump.xmp")
     if os.path.exists(gt1):
         data = np.loadtxt(gt1, delimiter=",", ndmin=2)
+        if data.shape[1] >= 4:
+            ref = _ppg_bpm(data[:, 3], data[:, 0] / 1000.0)
+            if np.isfinite(ref):
+                return ref
         return _clean_mean(data[:, 1])
     return float("nan")
 
 
 def load_ubfc(root: str | None = None) -> list[dict]:
-    """List every UBFC-rPPG video with its average reference BPM."""
+    """List every UBFC-rPPG video with its reference BPM."""
     root = root or os.path.join(DEFAULT_RAW, "UBFC-rPPG")
     if not os.path.isdir(root):
         return []
