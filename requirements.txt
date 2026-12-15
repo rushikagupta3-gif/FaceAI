@@ -3,6 +3,7 @@ scipy
 pandas
 matplotlib
 plotly
-streamlit
-opencv-python
-mediapipe
+streamlit>=1.50
+opencv-contrib-python>=4.8,<5
+mediapipe>=0.10.14
+pyobjc-framework-AVFoundation>=10; sys_platform == "darwin"  # camera names on macOS

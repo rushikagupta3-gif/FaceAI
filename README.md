@@ -6,12 +6,81 @@ datasets. **Not a medical or diagnostic tool; not clinically validated.**
 
 ## Setup
 
+Python 3.10 or newer (3.11 recommended).
+
 ```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app/main.py
 ```
 
-<!-- Person 1: technical setup, pipeline description and scanner usage go here. -->
+On first use the MediaPipe face model (3.6 MB) is downloaded into `models/`. If the download
+fails, the app falls back to OpenCV's built-in face detector. To fetch the model by hand:
+
+```bash
+mkdir -p models && curl -L -o models/face_landmarker.task \
+  https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+```
+
+## How the pipeline works
+
+```
+video -> face + forehead/cheek regions, split into 24 patches -> mean skin colour per patch
+      -> Green / CHROM / POS pulse wave per patch -> band-pass 0.7-4 Hz
+      -> patches combined, weighted by signal quality -> spectrum peak = BPM
+      -> quality check (face, lighting, movement, signal strength, length,
+                        face in picture, methods agree, skin not over-exposed)
+```
+
+Each heartbeat changes the skin's colour very slightly. The face is tracked with MediaPipe
+Face Landmarker, and rectangles on the forehead and both cheeks, sized from each person's
+face, are sampled in every frame, keeping only skin-coloured pixels. Three published methods
+turn the colour change into a pulse wave. The regions are split into 24 small patches; each
+gives its own wave, and patches with a clearer pulse count for more, so a shadow, hair or a
+glasses frame only spoils the patches it covers:
+**Green** (Verkruysse et al., 2008), **CHROM** (de Haan and Jeanne, 2013) and **POS**
+(Wang et al., 2017). CHROM and POS cancel lighting changes and movement. The pulse rate is
+the strongest frequency between 42 and 240 BPM. A quality check rejects recordings that are
+too dark, too shaky, too short, too noisy, partly out of the picture, or where CHROM and POS
+(which cancel noise in different ways) disagree, and says why.
+
+Details and design decisions: [docs/pipeline.md](docs/pipeline.md). Research background:
+[docs/literature_review.md](docs/literature_review.md).
+
+```python
+from pipeline.estimate import estimate_bpm
+
+estimate_bpm("data/raw/UBFC-rPPG/subject1/vid.avi", "pos")
+# {"bpm": ..., "method": "pos", "quality_score": ..., "accepted": ..., "reason": ..., "wave": ...}
+```
+
+From the command line, all three methods at once: `python -m pipeline path/to/video.mp4`
+
+## Scanner
+
+`streamlit run app/main.py`, then **Scanner** in the sidebar.
+
+- **Record with webcam** (when running on your own computer): **Check camera** tells you if
+  your face is well placed and close enough; while recording, a live preview shows an oval to
+  keep your face inside.
+- **Upload a video**: any 20 to 30 s face video (for example recorded on a phone). On the
+  hosted app this is the only option, because a server cannot use the visitor's camera.
+
+The page shows the measured skin regions, the pulse rate from each method, the pulse wave,
+the frequency spectrum and the result of each quality check. For a good reading: sit close
+(face about a third of the picture), face a window or lamp, keep still, and keep your
+forehead uncovered.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest          # 105 tests, about 10 s, no datasets needed
+ruff check .
+```
+
+Tests use synthetic signals and synthetic frames with a known pulse rate. No real faces are
+stored in the repository. They also run on every push (GitHub Actions).
 
 ## Getting the datasets
 
@@ -60,3 +129,11 @@ Evaluated on **[N]** videos (UBFC-rPPG: [n1], PURE: [n2]).
 Small datasets (42 + 60 videos, 10 PURE subjects); little skin-tone variety; controlled indoor
 lighting; reference is a fingertip oximeter averaged per recording. See
 [docs/study_protocol.md](docs/study_protocol.md) for how a proper study would address this.
+
+## Future work
+
+- **Phone app:** run the same pipeline on the device (MediaPipe runs on Android and iOS), so
+  videos never leave the phone and results appear in real time.
+- **A proper study:** validation on more people, especially darker skin tones, real-world
+  lighting and phone cameras, following [docs/study_protocol.md](docs/study_protocol.md).
+- **Live pulse rate:** update the estimate every few seconds instead of once per recording.
