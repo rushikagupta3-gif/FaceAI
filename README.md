@@ -84,8 +84,16 @@ stored in the repository. They also run on every push (GitHub Actions).
 
 ## Getting the datasets
 
-Both datasets must be requested from their authors for academic use, then unpacked into
-`data/raw/` (never committed):
+Both datasets are for academic research use only. Download them from their authors, then
+unpack them into `data/raw/` (never committed):
+
+- **UBFC-rPPG:** download `DATASET_2` (42 subjects) from the
+  [UBFC-rPPG page](https://sites.google.com/view/ybenezeth/ubfcrppg) (Google Drive or OneDrive
+  links there). The videos are uncompressed, so the download is tens of GB.
+- **PURE:** request access from the authors at TU Ilmenau via the
+  [PURE page](https://www.tu-ilmenau.de/neurob/data-sets-code/pulse/).
+
+Put each subject folder directly inside the dataset folder:
 
 ```
 data/raw/UBFC-rPPG/subject1/vid.avi + ground_truth.txt
