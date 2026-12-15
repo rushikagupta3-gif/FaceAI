@@ -1,0 +1,8 @@
+,value
+run_a,run1
+run_b,run2
+rows_compared,36
+rows_missing,0
+identical_rows,36
+max_bpm_diff,0.0
+fully_repeatable,True

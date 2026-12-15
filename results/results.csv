@@ -1,0 +1,73 @@
+run_id,video_id,dataset,condition,method,est_bpm,ref_bpm,quality_score,accepted,reason
+run1,ubfc_subject1,UBFC-rPPG,ubfc_default,green,107.6,107.77,0.958,True,
+run1,ubfc_subject1,UBFC-rPPG,ubfc_default,chrom,107.49,107.77,0.981,True,
+run1,ubfc_subject1,UBFC-rPPG,ubfc_default,pos,107.6,107.77,0.965,True,
+run1,ubfc_subject3,UBFC-rPPG,ubfc_default,green,91.33,92.28,0.931,True,
+run1,ubfc_subject3,UBFC-rPPG,ubfc_default,chrom,91.65,92.28,0.947,True,
+run1,ubfc_subject3,UBFC-rPPG,ubfc_default,pos,92.09,92.28,0.947,True,
+run1,ubfc_subject4,UBFC-rPPG,ubfc_default,green,63.98,113.04,0.758,False,"pulse signal too weak (SNR -3.5 dB); methods disagree by 49 BPM, so the pulse is unclear"
+run1,ubfc_subject4,UBFC-rPPG,ubfc_default,chrom,112.77,113.04,0.91,False,pulse signal too weak (SNR -0.2 dB)
+run1,ubfc_subject4,UBFC-rPPG,ubfc_default,pos,112.01,113.04,0.897,False,pulse signal too weak (SNR -1.2 dB)
+run1,ubfc_subject5,UBFC-rPPG,ubfc_default,green,99.07,98.57,0.952,True,
+run1,ubfc_subject5,UBFC-rPPG,ubfc_default,chrom,99.07,98.57,0.989,True,
+run1,ubfc_subject5,UBFC-rPPG,ubfc_default,pos,98.96,98.57,0.984,True,
+run1,ubfc_subject8,UBFC-rPPG,ubfc_default,green,112.74,112.49,0.981,True,
+run1,ubfc_subject8,UBFC-rPPG,ubfc_default,chrom,112.74,112.49,0.99,True,
+run1,ubfc_subject8,UBFC-rPPG,ubfc_default,pos,112.41,112.49,0.959,True,
+run1,ubfc_subject9,UBFC-rPPG,ubfc_default,green,55.39,104.76,0.824,False,"methods disagree by 50 BPM, so the pulse is unclear"
+run1,ubfc_subject9,UBFC-rPPG,ubfc_default,chrom,105.58,104.76,0.956,True,
+run1,ubfc_subject9,UBFC-rPPG,ubfc_default,pos,105.26,104.76,0.899,False,pulse signal too weak (SNR -1.4 dB)
+run1,ubfc_subject10,UBFC-rPPG,ubfc_default,green,57.77,118.05,0.803,False,"pulse signal too weak (SNR 1.0 dB); methods disagree by 60 BPM, so the pulse is unclear"
+run1,ubfc_subject10,UBFC-rPPG,ubfc_default,chrom,118.16,118.05,0.921,False,pulse signal too weak (SNR 0.6 dB)
+run1,ubfc_subject10,UBFC-rPPG,ubfc_default,pos,117.94,118.05,0.894,False,pulse signal too weak (SNR -1.3 dB)
+run1,ubfc_subject11,UBFC-rPPG,ubfc_default,green,54.71,126.55,0.805,False,"methods disagree by 72 BPM, so the pulse is unclear"
+run1,ubfc_subject11,UBFC-rPPG,ubfc_default,chrom,126.93,126.55,0.804,False,"methods disagree by 60 BPM, so the pulse is unclear"
+run1,ubfc_subject11,UBFC-rPPG,ubfc_default,pos,66.67,126.55,0.786,False,"pulse signal too weak (SNR 0.8 dB); methods disagree by 60 BPM, so the pulse is unclear"
+run1,ubfc_subject12,UBFC-rPPG,ubfc_default,green,55.28,65.78,0.878,False,"methods disagree by 11 BPM, so the pulse is unclear"
+run1,ubfc_subject12,UBFC-rPPG,ubfc_default,chrom,65.81,65.78,0.987,True,
+run1,ubfc_subject12,UBFC-rPPG,ubfc_default,pos,66.44,65.78,0.978,True,
+run1,ubfc_subject13,UBFC-rPPG,ubfc_default,green,60.0,111.47,0.779,False,"pulse signal too weak (SNR -1.0 dB); methods disagree by 52 BPM, so the pulse is unclear"
+run1,ubfc_subject13,UBFC-rPPG,ubfc_default,chrom,111.6,111.47,0.948,True,
+run1,ubfc_subject13,UBFC-rPPG,ubfc_default,pos,111.5,111.47,0.908,False,pulse signal too weak (SNR -0.6 dB)
+run1,ubfc_subject14,UBFC-rPPG,ubfc_default,green,63.57,69.11,0.874,False,pulse signal too weak (SNR 0.7 dB)
+run1,ubfc_subject14,UBFC-rPPG,ubfc_default,chrom,69.59,69.11,0.941,True,
+run1,ubfc_subject14,UBFC-rPPG,ubfc_default,pos,69.06,69.11,0.949,True,
+run1,ubfc_subject15,UBFC-rPPG,ubfc_default,green,54.07,115.56,0.803,False,"pulse signal too weak (SNR 0.6 dB); methods disagree by 58 BPM, so the pulse is unclear"
+run1,ubfc_subject15,UBFC-rPPG,ubfc_default,chrom,112.37,115.56,0.808,False,"pulse signal too weak (SNR 0.9 dB); methods disagree by 55 BPM, so the pulse is unclear"
+run1,ubfc_subject15,UBFC-rPPG,ubfc_default,pos,57.43,115.56,0.819,False,"methods disagree by 55 BPM, so the pulse is unclear"
+run2,ubfc_subject1,UBFC-rPPG,ubfc_default,green,107.6,107.77,0.958,True,
+run2,ubfc_subject1,UBFC-rPPG,ubfc_default,chrom,107.49,107.77,0.981,True,
+run2,ubfc_subject1,UBFC-rPPG,ubfc_default,pos,107.6,107.77,0.965,True,
+run2,ubfc_subject3,UBFC-rPPG,ubfc_default,green,91.33,92.28,0.931,True,
+run2,ubfc_subject3,UBFC-rPPG,ubfc_default,chrom,91.65,92.28,0.947,True,
+run2,ubfc_subject3,UBFC-rPPG,ubfc_default,pos,92.09,92.28,0.947,True,
+run2,ubfc_subject4,UBFC-rPPG,ubfc_default,green,63.98,113.04,0.758,False,"pulse signal too weak (SNR -3.5 dB); methods disagree by 49 BPM, so the pulse is unclear"
+run2,ubfc_subject4,UBFC-rPPG,ubfc_default,chrom,112.77,113.04,0.91,False,pulse signal too weak (SNR -0.2 dB)
+run2,ubfc_subject4,UBFC-rPPG,ubfc_default,pos,112.01,113.04,0.897,False,pulse signal too weak (SNR -1.2 dB)
+run2,ubfc_subject5,UBFC-rPPG,ubfc_default,green,99.07,98.57,0.952,True,
+run2,ubfc_subject5,UBFC-rPPG,ubfc_default,chrom,99.07,98.57,0.989,True,
+run2,ubfc_subject5,UBFC-rPPG,ubfc_default,pos,98.96,98.57,0.984,True,
+run2,ubfc_subject8,UBFC-rPPG,ubfc_default,green,112.74,112.49,0.981,True,
+run2,ubfc_subject8,UBFC-rPPG,ubfc_default,chrom,112.74,112.49,0.99,True,
+run2,ubfc_subject8,UBFC-rPPG,ubfc_default,pos,112.41,112.49,0.959,True,
+run2,ubfc_subject9,UBFC-rPPG,ubfc_default,green,55.39,104.76,0.824,False,"methods disagree by 50 BPM, so the pulse is unclear"
+run2,ubfc_subject9,UBFC-rPPG,ubfc_default,chrom,105.58,104.76,0.956,True,
+run2,ubfc_subject9,UBFC-rPPG,ubfc_default,pos,105.26,104.76,0.899,False,pulse signal too weak (SNR -1.4 dB)
+run2,ubfc_subject10,UBFC-rPPG,ubfc_default,green,57.77,118.05,0.803,False,"pulse signal too weak (SNR 1.0 dB); methods disagree by 60 BPM, so the pulse is unclear"
+run2,ubfc_subject10,UBFC-rPPG,ubfc_default,chrom,118.16,118.05,0.921,False,pulse signal too weak (SNR 0.6 dB)
+run2,ubfc_subject10,UBFC-rPPG,ubfc_default,pos,117.94,118.05,0.894,False,pulse signal too weak (SNR -1.3 dB)
+run2,ubfc_subject11,UBFC-rPPG,ubfc_default,green,54.71,126.55,0.805,False,"methods disagree by 72 BPM, so the pulse is unclear"
+run2,ubfc_subject11,UBFC-rPPG,ubfc_default,chrom,126.93,126.55,0.804,False,"methods disagree by 60 BPM, so the pulse is unclear"
+run2,ubfc_subject11,UBFC-rPPG,ubfc_default,pos,66.67,126.55,0.786,False,"pulse signal too weak (SNR 0.8 dB); methods disagree by 60 BPM, so the pulse is unclear"
+run2,ubfc_subject12,UBFC-rPPG,ubfc_default,green,55.28,65.78,0.878,False,"methods disagree by 11 BPM, so the pulse is unclear"
+run2,ubfc_subject12,UBFC-rPPG,ubfc_default,chrom,65.81,65.78,0.987,True,
+run2,ubfc_subject12,UBFC-rPPG,ubfc_default,pos,66.44,65.78,0.978,True,
+run2,ubfc_subject13,UBFC-rPPG,ubfc_default,green,60.0,111.47,0.779,False,"pulse signal too weak (SNR -1.0 dB); methods disagree by 52 BPM, so the pulse is unclear"
+run2,ubfc_subject13,UBFC-rPPG,ubfc_default,chrom,111.6,111.47,0.948,True,
+run2,ubfc_subject13,UBFC-rPPG,ubfc_default,pos,111.5,111.47,0.908,False,pulse signal too weak (SNR -0.6 dB)
+run2,ubfc_subject14,UBFC-rPPG,ubfc_default,green,63.57,69.11,0.874,False,pulse signal too weak (SNR 0.7 dB)
+run2,ubfc_subject14,UBFC-rPPG,ubfc_default,chrom,69.59,69.11,0.941,True,
+run2,ubfc_subject14,UBFC-rPPG,ubfc_default,pos,69.06,69.11,0.949,True,
+run2,ubfc_subject15,UBFC-rPPG,ubfc_default,green,54.07,115.56,0.803,False,"pulse signal too weak (SNR 0.6 dB); methods disagree by 58 BPM, so the pulse is unclear"
+run2,ubfc_subject15,UBFC-rPPG,ubfc_default,chrom,112.37,115.56,0.808,False,"pulse signal too weak (SNR 0.9 dB); methods disagree by 55 BPM, so the pulse is unclear"
+run2,ubfc_subject15,UBFC-rPPG,ubfc_default,pos,57.43,115.56,0.819,False,"methods disagree by 55 BPM, so the pulse is unclear"

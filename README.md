@@ -75,7 +75,7 @@ forehead uncovered.
 
 ```bash
 pip install -r requirements-dev.txt
-pytest          # 105 tests, about 10 s, no datasets needed
+pytest          # 108 tests, about 10 s, no datasets needed
 ruff check .
 ```
 
@@ -115,27 +115,41 @@ Before the pipeline is merged, add `--placeholder` to `run_eval` (fake BPMs, run
 
 ## Results
 
-> **To fill in after the real evaluation.** Only numbers produced by `evaluation/metrics.py`
-> on a real (non-placeholder) run go here.
-
-Evaluated on **[N]** videos (UBFC-rPPG: [n1], PURE: [n2]).
+Evaluated on **12 of the 42 UBFC-rPPG videos** (subjects 1, 3–5, 8–15; the rest could not be
+downloaded in time). PURE was not available, so there are no results for moving heads.
+Reference: the strongest rhythm of the fingertip PPG waveform over each video (see
+[docs/data_dictionary.md](docs/data_dictionary.md)). Reference pulse rates ranged from 66 to
+127 BPM. Numbers from `results/summary.csv`, run `run1`.
 
 | Method | MAE (BPM) | RMSE (BPM) | r | Bland–Altman bias [95 % LoA] | MAE with QC | Rejected by QC |
 |---|---|---|---|---|---|---|
-| Green | | | | | | |
-| CHROM | | | | | | |
-| POS | | | | | | |
+| Green | 30.12 | 41.04 | 0.02 | −29.99 [−87.34, 27.35] | 0.47 (n = 4) | 67 % |
+| **CHROM** | **0.59** | **1.00** | **1.00** | **−0.14 [−2.18, 1.90]** | **0.39 (n = 8)** | **33 %** |
+| POS | 10.10 | 24.09 | 0.38 | −9.84 [−54.86, 35.19] | 0.26 (n = 6) | 50 % |
 
 ![Error by method](results/error_by_method.png)
-![Error by condition](results/error_by_condition.png)
+![Bland–Altman, CHROM](results/bland_altman_chrom.png)
 
-**Still vs moving heads (PURE):** [summary sentence from `by_condition.csv`]
+- **CHROM is the most reliable method:** within 1 BPM of the reference on 11 of 12 videos and
+  within 3.2 BPM on all 12.
+- **POS** is as precise when it works (9 of 12 within 1 BPM) but failed badly on 2 videos.
+  **Green**, the single-channel baseline, failed on 8 of 12, mostly locking onto 54–64 BPM.
+- **The quality check removed every bad reading:** no accepted reading of any method was more
+  than 1 BPM off. It is also **too strict on UBFC**: 3 of the 4 CHROM readings it rejected
+  were within 0.4 BPM. Its signal-strength limit was set on webcam recordings before the
+  evaluation and was deliberately not re-tuned on these 12 videos, which would overstate
+  how well it works. Tuning it on separate videos is future work.
+- **The evaluation found a bug:** the "methods agree" check used to ignore the method being
+  judged, so two wrong Green readings (55 BPM against 105 and 66) were accepted. Fixed and
+  covered by a test; the numbers above are after the fix.
 
-**Repeatability:** [X of Y rows identical between run1 and run2]
+**Repeatability:** 36 of 36 rows identical between `run1` and `run2` (largest difference
+0.0 BPM).
 
 ### Limits
-Small datasets (42 + 60 videos, 10 PURE subjects); little skin-tone variety; controlled indoor
-lighting; reference is a fingertip oximeter averaged per recording. See
+Small sample (12 videos, 12 people); UBFC subjects sit still, mostly with lighter skin, in
+controlled indoor light, so movement, darker skin and everyday lighting are untested. With
+12 videos, one unusual recording can move the averages noticeably. See
 [docs/study_protocol.md](docs/study_protocol.md) for how a proper study would address this.
 
 ## Future work
@@ -144,4 +158,6 @@ lighting; reference is a fingertip oximeter averaged per recording. See
   videos never leave the phone and results appear in real time.
 - **A proper study:** validation on more people, especially darker skin tones, real-world
   lighting and phone cameras, following [docs/study_protocol.md](docs/study_protocol.md).
+- **More data:** all 42 UBFC-rPPG videos, PURE for moving heads, and quality-check limits
+  tuned on videos kept separate from the ones reported.
 - **Live pulse rate:** update the estimate every few seconds instead of once per recording.
