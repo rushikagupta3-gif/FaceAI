@@ -12,7 +12,6 @@ per-frame measurements are kept, for this browser session.
 from __future__ import annotations
 
 import os
-import shutil
 import sys
 import tempfile
 import uuid
@@ -28,7 +27,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from app.browser_recorder import browser_recorder, save_frames  # noqa: E402
 from pipeline.estimate import PulseResult, Signals, analyse, extract_signals  # noqa: E402
 from pipeline.methods import METHODS  # noqa: E402
 from pipeline.quality import QualityThresholds  # noqa: E402
@@ -169,30 +167,6 @@ def _record_tab(detector: str) -> None:
         progress.empty()
         _measure(out, out.name, detector)
     st.caption("Recording uses the camera of the computer running the app.")
-
-
-def _browser_record_tab(detector: str) -> None:
-    """Record with the visitor's own camera (used when the app is hosted)."""
-    recording = browser_recorder()
-    st.caption(
-        "Your browser records 30 seconds and sends the frames to the server to be measured. "
-        "They are deleted as soon as they have been measured. Keep this tab open while recording."
-    )
-    if not recording or recording.get("id") == st.session_state.get("browser_recording_id"):
-        return
-    st.session_state["browser_recording_id"] = recording.get("id")
-    folder = WORK_DIR / f"browser_{uuid.uuid4().hex}"
-    try:
-        fps = save_frames(recording, folder)
-        with st.spinner("Finding the face in each frame..."):
-            signals = extract_signals(folder, fps=fps, detector=detector)
-        st.session_state["signals"] = signals
-        st.session_state["source_id"] = folder.name
-    except (VideoReadError, RuntimeError, ValueError) as exc:
-        st.session_state.pop("signals", None)
-        st.error(f"Could not read the recording: {exc}")
-    finally:
-        shutil.rmtree(folder, ignore_errors=True)
 
 
 def _upload_tab(detector: str) -> None:
@@ -392,11 +366,8 @@ def render():
         with upload_tab:
             _upload_tab(detector)
     else:
-        record_tab, upload_tab = st.tabs(["Record with webcam", "Upload a video"])
-        with record_tab:
-            _browser_record_tab(detector)
-        with upload_tab:
-            _upload_tab(detector)
+        st.write("Record a 20 to 30 second video of your face on your phone or laptop, then upload it here.")
+        _upload_tab(detector)
 
     signals = st.session_state.get("signals")
     if signals is None:
