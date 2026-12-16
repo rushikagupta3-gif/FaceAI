@@ -4,6 +4,53 @@ Research prototype that estimates pulse rate from a 20–30 s face video (Green,
 rPPG methods) and measures how accurate and consistent those estimates are on public
 datasets. **Not a medical or diagnostic tool; not clinically validated.**
 
+## Try it
+
+**Live app:** https://facevitals-ai.streamlit.app/ (upload a 20–30 s face video)
+
+The live app has no webcam option, because it runs on a server. **To record with your
+webcam, run it on your own computer** (steps below).
+
+## Run locally with your webcam
+
+You need Python 3.11 (recommended) and Git. Open Terminal and run these one at a time.
+
+**First time only:**
+
+```bash
+git clone https://github.com/rushikagupta3-gif/FaceAI.git
+cd FaceAI
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app/main.py
+```
+
+**Every time after that:**
+
+```bash
+cd FaceAI
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+streamlit run app/main.py
+```
+
+Then:
+
+1. Open http://localhost:8501 if it doesn't open by itself.
+2. Choose **Scanner** in the sidebar, then the **Record with webcam** tab.
+3. Click **Check camera** and allow camera access if asked.
+4. Click **Start recording** and sit still for 30 seconds, facing a light.
+5. Your pulse rate appears below. Press `Ctrl + C` in Terminal to stop the app.
+
+If the camera won't open on a Mac, allow Terminal under **System Settings → Privacy &
+Security → Camera**, and close other apps that are using the camera.
+
+## Team
+
+- **Rushika Gupta** ([@rushikagupta3-gif](https://github.com/rushikagupta3-gif)): dataset loaders,
+  evaluation framework, accuracy statistics, results dashboard, study protocol
+- **[gangadv1](https://github.com/gangadv1)**: video pipeline, rPPG methods, quality check, scanner
+
 ## Setup
 
 Python 3.10 or newer (3.11 recommended).
