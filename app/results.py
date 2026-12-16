@@ -26,8 +26,9 @@ COLORS = {"green": "#2a9d8f", "chrom": "#e76f51", "pos": "#264653"}
 
 LIMITS = """
 **Limits of these results**
-- **Small datasets:** 42 UBFC-rPPG videos and 60 PURE recordings from 10 people.
-- **Little skin-tone variety:** both datasets are mostly lighter-skinned participants,
+- **Small sample:** evaluated on 12 of the 42 UBFC-rPPG videos. PURE has not been run,
+  so there are no results for moving heads.
+- **Little skin-tone variety:** these datasets are mostly lighter-skinned participants,
   so accuracy on darker skin is not known from these numbers.
 - **Controlled lighting:** recordings were made indoors under steady light; real phone
   videos in homes or clinics will be harder.
@@ -118,7 +119,7 @@ def render():
                                 "ba_upper": "BA upper", "rejection_rate": "Rejected"})
     show["Method"] = show["Method"].map(LABELS)
     show["Rejected"] = (show["Rejected"] * 100).round(0).astype(int).astype(str) + "%"
-    st.dataframe(show.round(2), hide_index=True, use_container_width=True)
+    st.dataframe(show.round(2), hide_index=True, width="stretch")
     st.caption("BPM throughout. BA = Bland–Altman: bias is the average of (estimate − reference); "
                "lower/upper are the 95 % limits of agreement (bias ± 1.96 SD).")
 
@@ -126,7 +127,7 @@ def render():
     st.subheader(f"Bland–Altman plot — {LABELS[method]}")
     qc = st.toggle("Only recordings accepted by the quality check", value=False)
     st.plotly_chart(bland_altman_fig(cur[cur["method"] == method], method, qc),
-                    use_container_width=True)
+                    width="stretch")
     st.caption("Each dot is one video. Grey dots were rejected by the quality check.")
 
     # ---- quality-check comparison (F12) -----------------------------------------
@@ -140,7 +141,7 @@ def render():
                     text=s["mae"].round(1), textposition="outside")
     fig.update_layout(barmode="group", height=360, yaxis_title="MAE (BPM)",
                       margin=dict(l=10, r=10, t=30, b=10))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # ---- condition analysis (F11) ---------------------------------------------
     st.subheader("Still versus moving heads (PURE)")
@@ -155,10 +156,10 @@ def render():
             fig.add_bar(x=s["condition"], y=s["mae"], name=LABELS[m], marker_color=COLORS[m])
         fig.update_layout(barmode="group", height=360, yaxis_title="MAE (BPM)",
                           margin=dict(l=10, r=10, t=30, b=10))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         grp = cond[cond["condition"].str.startswith("ALL ")].pivot(
             index="method", columns="group", values="mae").rename(index=LABELS)
-        st.dataframe(grp.round(2), use_container_width=True)
+        st.dataframe(grp.round(2), width="stretch")
 
     # ---- repeatability (F13) ----------------------------------------------------
     st.subheader("Repeatability")
@@ -182,7 +183,7 @@ def render():
 
     with st.expander("Raw results for this run"):
         st.dataframe(cur.drop(columns=["error", "abs_error"]), hide_index=True,
-                     use_container_width=True)
+                     width="stretch")
 
 
 if __name__ == "__main__":
